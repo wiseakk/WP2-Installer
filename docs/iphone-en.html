@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>iPhone setup · WP2 Installer</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="top"><a href="./en.html">WP2 Installer</a><nav class="languages" aria-label="Language"><a href="./iphone.html" lang="ru">RU</a><a href="./iphone-en.html" aria-current="page">EN</a></nav></header>
+  <main class="guide">
+    <section class="intro">
+      <h1>Install from iPhone</h1>
+      <p>Instructions for iOS 18.6 and Bluefy 3.9.3. You need a CMF Watch Pro 2 already paired in Nothing X, FMC firmware with Channel K, and App Loader.</p>
+    </section>
+    <ol>
+      <li>Download <a href="./wired-interceptor.wp2app" download>WIRED Interceptor</a> or save another <code>.wp2app</code> to Files.</li>
+      <li>Close Nothing X and any other app connected to the watch. Keep the watch nearby with its screen awake.</li>
+      <li>Open the installer’s HTTPS URL in <strong>Bluefy</strong>, tap <strong>Connect watch</strong>, and pick your CMF Watch Pro 2.</li>
+      <li>Wait for the slot list. Use the local file picker to select your package and tap <strong>Install</strong>. A different build with the same app name requires confirmation before replacement.</li>
+      <li>Keep Bluefy in the foreground until <strong>Installation confirmed</strong> appears. Disconnect in the installer, then open the app from the watch’s Apps menu.</li>
+    </ol>
+    <p>Physical testing on iPhone and CMF Watch Pro 2 is pending. The installer and WIRED package have been tested through virtual BLE in QEMU.</p>
+    <p><a href="https://fmc.tools/help">FMC Bluetooth troubleshooting</a></p>
+  </main>
+</body>
+</html>

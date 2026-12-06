@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Install local .wp2app packages on CMF Watch Pro 2 over Web Bluetooth.">
+  <title>WP2 Installer</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">WP</span> WP2 Installer</div>
+    <nav class="languages" aria-label="Language"><a href="./index.html" lang="ru">RU</a><a href="./en.html" aria-current="page">EN</a></nav>
+    <div class="connection" id="status" role="status">Watch disconnected</div>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="device-label">CMF WATCH PRO 2</p>
+      <h1>Install watch apps</h1>
+      <p>Connect your watch over Bluetooth and select a <code>.wp2app</code> package from your files.</p>
+    </section>
+    <div class="layout">
+      <section class="panel">
+        <h2>Connection</h2>
+        <p id="device-info">Your watch needs FMC firmware and App Loader.</p>
+        <div class="actions">
+          <button type="button" class="primary" id="connect">Connect watch</button>
+          <button type="button" id="disconnect" hidden>Disconnect</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Local package</h2>
+        <label for="package">.wp2app file</label>
+        <input id="package" type="file">
+        <p id="package-info" aria-live="polite" class="metadata"></p>
+        <div class="actions"><button type="button" class="primary" id="install" disabled>Install</button></div>
+        <div id="progress-box" hidden>
+          <div class="progress-label"><label for="progress" id="progress-state">Transfer</label><span id="progress-value"></span></div>
+          <progress id="progress" value="0" max="100"></progress>
+        </div>
+      </section>
+      <section class="panel wide">
+        <div class="section-head">
+          <div><h2>Installed apps</h2><p id="slots-info">Connect your watch to read its slots.</p></div>
+          <button type="button" id="refresh" disabled>Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table id="slots-table" hidden>
+            <thead><tr><th scope="col">Slot</th><th scope="col">App</th><th scope="col">Version</th><th scope="col">ABI</th><th scope="col">Image CRC</th></tr></thead>
+            <tbody id="slots"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel wide">
+        <div class="section-head">
+          <h2>Bluetooth log</h2>
+          <button type="button" id="save-log" disabled>Download log</button>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+        <pre id="log" tabindex="0">GATT, INFO and transfer activity will appear here.</pre>
+      </section>
+    </div>
+    <section class="panel demo">
+      <div><h2>WIRED Interceptor</h2><p>Demo app for CMF Watch Pro 2 · ABI 1.3</p></div>
+      <a class="download" href="./wired-interceptor.wp2app" download>Download .wp2app</a>
+    </section>
+    <footer><a href="./iphone-en.html">iPhone setup</a><a href="./SOURCES.md">Source and license</a></footer>
+  </main>
+  <dialog id="replace-dialog" aria-labelledby="replace-title">
+    <form method="dialog">
+      <h2 id="replace-title">Replace this app?</h2>
+      <p id="replace-detail"></p>
+      <div class="actions"><button value="cancel" autofocus>Cancel</button><button class="primary" value="replace">Replace</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

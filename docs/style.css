@@ -1,0 +1,68 @@
+:root {
+  color-scheme: dark;
+  --bg: #100d19;
+  --panel: #1b1529;
+  --line: #3c3051;
+  --ink: #f1eafb;
+  --muted: #beb1cf;
+  --accent: #d6bdff;
+  --error: #ffd3ba;
+  font: 16px/1.5 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); }
+main, .top { width: min(100% - 2rem, 64rem); margin-inline: auto; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: 1.15rem 0; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: .65rem; font-weight: 720; }
+.mark { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: .65rem; font: bold .8rem ui-monospace, monospace; background: var(--accent); color: var(--bg); }
+.connection { font-size: .9rem; color: var(--muted); overflow-wrap: anywhere; }
+.connection[data-online="true"], a { color: var(--accent); }
+.intro { padding: clamp(2rem, 6vw, 4rem) 0 1.75rem; }
+.device-label { color: var(--accent); font: .85rem ui-monospace, monospace; letter-spacing: .12em; }
+h1 { margin: .4rem 0; font-size: clamp(2rem, 6vw, 3.8rem); line-height: 1.06; letter-spacing: -.045em; }
+p { margin: .55rem 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; }
+.panel, dialog { padding: clamp(1rem, 3vw, 1.5rem); background: var(--panel); border: 1px solid var(--line); border-radius: .9rem; }
+.wide { grid-column: 1 / -1; }
+h2 { margin: 0 0 .45rem; line-height: 1.2; font-size: 1.2rem; }
+.section-head, .progress-label { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+button, input::file-selector-button { font: inherit; }
+button { min-height: 44px; padding: .5rem .85rem; border-radius: .55rem; background: transparent; color: var(--ink); border: 1px solid var(--line); cursor: pointer; }
+button.primary { background: var(--accent); color: #211732; border-color: var(--accent); font-weight: 680; }
+button:disabled { opacity: .46; cursor: default; }
+button:enabled:hover { filter: brightness(1.13); }
+:focus-visible { outline: 2px solid #ffc986; outline-offset: 3px; }
+label, .metadata { font-size: .9rem; }
+input[type=file] { display: block; width: 100%; margin-top: .5rem; padding: .5rem; border: 1px dashed var(--line); border-radius: .5rem; color: var(--ink); font-size: 1rem; }
+input::file-selector-button { background: #332448; border: 0; color: var(--ink); border-radius: .35rem; padding: .4rem .55rem; margin-inline-end: .45rem; }
+#progress-box { margin-top: 1rem; }
+.progress-label { font-size: .875rem; }
+progress { accent-color: var(--accent); width: 100%; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: .8rem; }
+th, td { padding: .65rem .5rem; text-align: left; border-top: 1px solid var(--line); }
+th { color: var(--muted); font-size: .875rem; }
+td:last-child { font-family: ui-monospace, monospace; }
+pre { margin-bottom: 0; background: var(--bg); border-radius: .5rem; padding: .8rem; max-height: 16rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--muted); font: .84rem/1.55 ui-monospace, monospace; }
+.error { color: var(--error); }
+footer { display: flex; gap: 1rem; flex-wrap: wrap; margin-block: 1.5rem 2rem; }
+dialog { width: min(28rem, calc(100% - 2rem)); color: var(--ink); }
+dialog::backdrop { background: #0c0815dd; }
+.guide { max-width: 46rem; margin-bottom: 2rem; }
+.guide li + li { margin-top: .85rem; }
+.guide code { overflow-wrap: anywhere; }
+@media (max-width: 42rem) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+body { background: radial-gradient(ellipse at 75% 0, #24183b 0, transparent 39rem), var(--bg); }
+.top { justify-content: flex-start; }
+.languages { margin-inline-start: auto; display: flex; gap: .25rem; }
+.languages a { text-decoration: none; padding: .35rem .5rem; border-radius: .35rem; }
+.languages [aria-current] { background: var(--line); color: var(--ink); }
+.connection { margin-inline-start: .4rem; }
+.demo { margin-top: .9rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .85rem; }
+.download { display: inline-flex; min-height: 44px; align-items: center; padding: .5rem .85rem; border: 1px solid var(--line); border-radius: .55rem; text-decoration: none; }
+@media (max-width: 32rem) {
+  .connection { flex-basis: 100%; margin-inline-start: 0; }
+}

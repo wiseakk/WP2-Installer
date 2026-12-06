@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Установка локальных пакетов .wp2app на CMF Watch Pro 2 через Web Bluetooth.">
+  <title>WP2 Installer</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">WP</span> WP2 Installer</div>
+    <nav class="languages" aria-label="Язык"><a href="./index.html" aria-current="page">RU</a><a href="./en.html" lang="en">EN</a></nav>
+    <div class="connection" id="status" role="status">Часы не подключены</div>
+  </header>
+  <main>
+    <section class="intro">
+      <p class="device-label">CMF WATCH PRO 2</p>
+      <h1>Установка приложений</h1>
+      <p>Подключите часы по Bluetooth и выберите пакет <code>.wp2app</code> из файлов.</p>
+    </section>
+    <div class="layout">
+      <section class="panel">
+        <h2>Подключение</h2>
+        <p id="device-info">На часах должны быть установлены FMC и App Loader.</p>
+        <div class="actions">
+          <button type="button" class="primary" id="connect">Подключить часы</button>
+          <button type="button" id="disconnect" hidden>Отключить</button>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Локальный пакет</h2>
+        <label for="package">Файл .wp2app</label>
+        <input id="package" type="file">
+        <p id="package-info" aria-live="polite" class="metadata"></p>
+        <div class="actions"><button type="button" class="primary" id="install" disabled>Установить</button></div>
+        <div id="progress-box" hidden>
+          <div class="progress-label"><label for="progress" id="progress-state">Передача</label><span id="progress-value"></span></div>
+          <progress id="progress" value="0" max="100"></progress>
+        </div>
+      </section>
+      <section class="panel wide">
+        <div class="section-head">
+          <div><h2>Приложения на часах</h2><p id="slots-info">Подключите часы, чтобы прочитать слоты.</p></div>
+          <button type="button" id="refresh" disabled>Обновить</button>
+        </div>
+        <div class="table-wrap">
+          <table id="slots-table" hidden>
+            <thead><tr><th scope="col">Слот</th><th scope="col">Приложение</th><th scope="col">Версия</th><th scope="col">ABI</th><th scope="col">CRC образа</th></tr></thead>
+            <tbody id="slots"></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="panel wide">
+        <div class="section-head">
+          <h2>Журнал Bluetooth</h2>
+          <button type="button" id="save-log" disabled>Скачать лог</button>
+        </div>
+        <p id="error" class="error" role="alert" hidden></p>
+        <pre id="log" tabindex="0">Здесь появятся операции GATT, INFO и установки.</pre>
+      </section>
+    </div>
+    <section class="panel demo">
+      <div><h2>WIRED Interceptor</h2><p>Демонстрационное приложение для CMF Watch Pro 2 · ABI 1.3</p></div>
+      <a class="download" href="./wired-interceptor.wp2app" download>Скачать .wp2app</a>
+    </section>
+    <footer><a href="./iphone.html">Установка с iPhone</a><a href="./SOURCES.md">Исходники и лицензия</a></footer>
+  </main>
+  <dialog id="replace-dialog" aria-labelledby="replace-title">
+    <form method="dialog">
+      <h2 id="replace-title">Заменить приложение?</h2>
+      <p id="replace-detail"></p>
+      <div class="actions"><button value="cancel" autofocus>Отмена</button><button class="primary" value="replace">Заменить</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

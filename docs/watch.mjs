@@ -1,3 +1,4 @@
+import { describeBluetoothError } from "./bluetooth-error.mjs";
 import { t } from "./locale.mjs";
 // Web Bluetooth discovery from FMC ble.ts. Channel K and wire operations from cmf-watch-sdk.
 import { CMD, Codec, FrameReader, SERVICES, UUID, crc32, fullUuid, hex, view } from "./protocol.mjs";
@@ -26,19 +27,24 @@ export class Watch {
     this.codec = new Codec();
     this.frames = new FrameReader();
     this.listeners = new AbortController();
+    this.cleanup = [];
   }
 
   async connect() {
     if (!this.bluetooth) throw new Error(t("Web Bluetooth недоступен. Откройте HTTPS-страницу в Bluefy.", "Web Bluetooth is unavailable. Open the HTTPS page in Bluefy."));
     // FMC's simple picker for Bluefy 3.9.3 uses full UUIDs, without manufacturerData.
-    this.device = await this.bluetooth.requestDevice({
-      filters: [{ namePrefix: "CMF Watch" }, ...SERVICES.slice(0, 2).map((u) => ({ services: [u] }))],
-      optionalServices: SERVICES,
-    });
-    this.device.addEventListener("gattserverdisconnected", () => this.close(), { signal: this.listeners.signal });
+    this.stage = t("Выбор часов", "Watch picker");
+    this.log(this.stage);
     try {
-      await timeout(this.discover(), 18000, t("Часы не ответили на подключение или поиск служб.", "The watch timed out during connection or service discovery."));
+      this.device = await this.bluetooth.requestDevice({
+        filters: [{ namePrefix: "CMF Watch" }, ...SERVICES.map((u) => ({ services: [u] }))],
+        optionalServices: SERVICES,
+      });
+      if (!this.device?.gatt) throw new Error(t("Браузер не предоставил GATT.", "The browser did not provide a GATT server."));
+      this.listen(this.device, "gattserverdisconnected", () => this.close());
+      await timeout(this.discover(), 18000, t("Истекло время ожидания.", "Operation timed out."));
       await delay(600); // SDK: the third subscription opens the command channel.
+      this.stage = t("Авторизация Channel K", "Channel K authorization");
       for (let attempt = 1; attempt <= 3; attempt++) {
         this.log(t(`Авторизация Channel K · попытка ${attempt}`, `Channel K authorization · attempt ${attempt}`));
         try {
@@ -52,21 +58,31 @@ export class Watch {
           await delay(500);
         }
       }
+      this.stage = t("Чтение слотов INFO", "Reading slots with INFO");
       const state = await this.read();
       this.log(t(`Авторизация принята · stub ${state.stub.version} · ABI 1.${state.stub.abiMinor}`, `Authorized · stub ${state.stub.version} · ABI 1.${state.stub.abiMinor}`));
       return state;
     } catch (error) {
       this.close();
-      throw error;
+      throw new Error(`${this.stage} · ${describeBluetoothError(error)}`);
     }
   }
 
+  listen(target, event, handler) {
+    target.addEventListener(event, handler);
+    this.cleanup.push(() => target.removeEventListener(event, handler));
+  }
+
   async discover() {
+    this.stage = "GATT connect";
+    this.log(this.stage);
     const server = await this.device.gatt.connect();
     if (this.listeners.signal.aborted) {
       this.device.gatt.disconnect();
       throw new Error(t("Подключение отменено.", "Connection cancelled."));
     }
+    this.stage = t("Поиск служб GATT", "GATT service discovery");
+    this.log(this.stage);
     const chars = new Map();
     for (const service of await server.getPrimaryServices()) {
       try {
@@ -81,10 +97,11 @@ export class Watch {
       return [key, ch];
     }));
     const bind = async (ch, callback) => {
-      ch.addEventListener("characteristicvaluechanged", (event) => {
-        const d = event.target.value;
-        callback(new Uint8Array(d.buffer, d.byteOffset, d.byteLength).slice());
-      }, { signal: this.listeners.signal });
+      this.stage = t("Подписка GATT", "GATT notification subscription");
+      this.listen(ch, "characteristicvaluechanged", (event) => {
+        const d = event.target?.value ?? ch.value;
+        if (d) callback(new Uint8Array(d.buffer, d.byteOffset, d.byteLength).slice());
+      });
       await ch.startNotifications();
     };
     await bind(this.chars.cmdRead, (bytes) => {
@@ -117,10 +134,11 @@ export class Watch {
   close() {
     if (this.listeners.signal.aborted) return;
     this.listeners.abort();
+    for (const detach of this.cleanup.splice(0)) detach();
     this.rejectReply?.(new Error(t("Bluetooth-соединение закрыто.", "Bluetooth connection closed.")));
     this.shellReply = undefined;
     this.codec.key = undefined;
-    this.device?.gatt?.disconnect();
+    try { this.device?.gatt?.disconnect(); } catch { /* Already disconnected. */ }
     this.onDrop();
   }
 

@@ -1,3 +1,4 @@
+import { describeBluetoothError } from "./bluetooth-error.mjs";
 import { t } from "./locale.mjs";
 import { MAX_PACKAGE, compatible, parsePackage } from "./package.mjs";
 import { hex } from "./protocol.mjs";
@@ -63,7 +64,7 @@ async function perform(action) {
   try {
     await action();
   } catch (error) {
-    const message = error?.message ?? (typeof error === "string" ? error : t("Ошибка Bluetooth.", "Bluetooth error."));
+    const message = describeBluetoothError(error);
     el("error").textContent = message;
     el("error").hidden = false;
     if (!el("progress-box").hidden) el("progress-state").textContent = t("Проверка не завершена", "Verification incomplete");

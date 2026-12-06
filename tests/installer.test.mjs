@@ -98,3 +98,14 @@ test("END acknowledgement alone is insufficient", async () => {
   watch.missing = true;
   await assert.rejects(watch.install(pkg), /После END пакет не найден/);
 });
+
+test("Bluefy native errors report the failed step without leaking device data", async () => {
+  const { describeBluetoothError } = await import("../docs/bluetooth-error.mjs");
+  const ruby = { error: { code: 7, localizedDescription: "Busy on AA:BB:CC:DD:EE:FF" } };
+  assert.equal(describeBluetoothError(ruby), "7 · Busy on [redacted]");
+  const watch = new Watch({ bluetooth: { requestDevice: async (options) => {
+    assert.equal(options.filters.length, options.optionalServices.length + 1);
+    throw ruby;
+  } } });
+  await assert.rejects(watch.connect(), /Выбор часов · 7 · Busy on \[redacted\]/);
+});
